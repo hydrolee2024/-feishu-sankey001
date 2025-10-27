@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>桑基图（ECharts）示例 - 飞书仪表盘插件</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- ECharts 动态加载（含多 CDN 备用） -->
+    <script>
+      (function () {
+        var urls = [
+          'https://unpkg.com/echarts@5/dist/echarts.min.js',
+          'https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js'
+        ];
+        function loadNext(i) {
+          if (i >= urls.length) {
+            window.__ECHARTS_LOAD_FAILED__ = true;
+            console.warn('ECharts 加载失败，检查网络或使用本地文件');
+            return;
+          }
+          var s = document.createElement('script');
+          s.src = urls[i];
+          s.async = true;
+          s.onload = function () {
+            window.__ECHARTS_READY__ = true;
+            document.dispatchEvent(new Event('echarts-ready'));
+          };
+          s.onerror = function () { loadNext(i + 1); };
+          document.head.appendChild(s);
+        }
+        if (!window.echarts) loadNext(0);
+        else { document.dispatchEvent(new Event('echarts-ready')); }
+      })();
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>桑基图（Sankey）</h1>
+      <p>本页面可作为飞书仪表盘第三方插件入口 URL。支持从父窗口接收数据，或使用内置示例数据。</p>
+    </header>
+    <main>
+      <div id="chart" role="img" aria-label="桑基图" tabindex="0"></div>
+      <section id="log"></section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
